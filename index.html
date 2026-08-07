@@ -1,0 +1,2547 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NOVA — современная цифровая студия. Создаём сайты, приложения и цифровые продукты.">
+    <meta name="theme-color" content="#09090b">
+    <title>NOVA — Digital Studio</title>
+
+    <style>
+        /* =========================================================
+           RESET
+        ========================================================= */
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #09090b;
+            color: #f4f4f5;
+            font-family:
+                Inter,
+                ui-sans-serif,
+                system-ui,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        body.light {
+            background: #f4f4f5;
+            color: #18181b;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        textarea {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        ::selection {
+            background: #8b5cf6;
+            color: white;
+        }
+
+        /* =========================================================
+           VARIABLES
+        ========================================================= */
+
+        :root {
+            --bg: #09090b;
+            --bg-soft: #111113;
+            --card: rgba(255,255,255,.045);
+            --card-hover: rgba(255,255,255,.075);
+            --text: #f4f4f5;
+            --muted: #a1a1aa;
+            --border: rgba(255,255,255,.09);
+            --purple: #8b5cf6;
+            --purple-light: #a78bfa;
+            --pink: #ec4899;
+            --cyan: #22d3ee;
+            --green: #34d399;
+            --max: 1180px;
+            --radius: 24px;
+            --shadow: 0 30px 100px rgba(0,0,0,.35);
+        }
+
+        body.light {
+            --bg: #f4f4f5;
+            --bg-soft: #ffffff;
+            --card: rgba(0,0,0,.035);
+            --card-hover: rgba(0,0,0,.06);
+            --text: #18181b;
+            --muted: #52525b;
+            --border: rgba(0,0,0,.09);
+            --shadow: 0 30px 80px rgba(0,0,0,.12);
+        }
+
+        /* =========================================================
+           UTILITIES
+        ========================================================= */
+
+        .container {
+            width: min(var(--max), calc(100% - 40px));
+            margin: 0 auto;
+        }
+
+        .section {
+            padding: 120px 0;
+            position: relative;
+        }
+
+        .section-header {
+            max-width: 720px;
+            margin-bottom: 55px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--purple-light);
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .14em;
+            margin-bottom: 18px;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 24px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--purple), var(--pink));
+            border-radius: 999px;
+        }
+
+        .section-title {
+            font-size: clamp(38px, 6vw, 70px);
+            line-height: .98;
+            letter-spacing: -.055em;
+            margin-bottom: 22px;
+        }
+
+        .section-description {
+            color: var(--muted);
+            font-size: 18px;
+            max-width: 650px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(
+                100deg,
+                #fff 0%,
+                #c4b5fd 30%,
+                #f0abfc 65%,
+                #67e8f9 100%
+            );
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        body.light .gradient-text {
+            background: linear-gradient(
+                100deg,
+                #18181b,
+                #7c3aed,
+                #db2777,
+                #0891b2
+            );
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* =========================================================
+           BACKGROUND
+        ========================================================= */
+
+        .background {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .background::before {
+            content: "";
+            position: absolute;
+            width: 700px;
+            height: 700px;
+            top: -300px;
+            left: -250px;
+            background: rgba(124,58,237,.18);
+            filter: blur(120px);
+            border-radius: 50%;
+        }
+
+        .background::after {
+            content: "";
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            right: -250px;
+            top: 25%;
+            background: rgba(236,72,153,.12);
+            filter: blur(120px);
+            border-radius: 50%;
+        }
+
+        .grid {
+            position: absolute;
+            inset: 0;
+            opacity: .22;
+            background-image:
+                linear-gradient(var(--border) 1px, transparent 1px),
+                linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 70px 70px;
+            mask-image: linear-gradient(to bottom, black, transparent 80%);
+        }
+
+        /* =========================================================
+           HEADER
+        ========================================================= */
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            transition: .3s ease;
+        }
+
+        .header.scrolled {
+            background: rgba(9,9,11,.72);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        body.light .header.scrolled {
+            background: rgba(244,244,245,.75);
+        }
+
+        .nav {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-weight: 900;
+            font-size: 20px;
+            letter-spacing: -.04em;
+        }
+
+        .logo-mark {
+            width: 35px;
+            height: 35px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            background: linear-gradient(135deg, var(--purple), var(--pink));
+            box-shadow: 0 10px 30px rgba(139,92,246,.35);
+        }
+
+        .logo-mark span {
+            width: 12px;
+            height: 12px;
+            border: 2px solid white;
+            border-radius: 50%;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-links a {
+            transition: color .2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon-button {
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            background: var(--card);
+            color: var(--text);
+            display: grid;
+            place-items: center;
+            transition: .25s ease;
+        }
+
+        .icon-button:hover {
+            transform: translateY(-2px);
+            background: var(--card-hover);
+            border-color: rgba(139,92,246,.5);
+        }
+
+        .menu-button {
+            display: none;
+        }
+
+        /* =========================================================
+           BUTTONS
+        ========================================================= */
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            min-height: 48px;
+            padding: 0 22px;
+            border: 1px solid transparent;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 800;
+            transition: .25s ease;
+        }
+
+        .btn-primary {
+            color: white;
+            background: linear-gradient(135deg, #7c3aed, #db2777);
+            box-shadow: 0 15px 40px rgba(124,58,237,.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 50px rgba(124,58,237,.38);
+        }
+
+        .btn-secondary {
+            color: var(--text);
+            background: var(--card);
+            border-color: var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--card-hover);
+            transform: translateY(-3px);
+        }
+
+        /* =========================================================
+           HERO
+        ========================================================= */
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 120px;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 13px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: var(--card);
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 28px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 0 5px rgba(52,211,153,.1);
+        }
+
+        .hero h1 {
+            font-size: clamp(58px, 10vw, 128px);
+            line-height: .86;
+            letter-spacing: -.075em;
+            max-width: 1000px;
+        }
+
+        .hero-description {
+            color: var(--muted);
+            max-width: 650px;
+            font-size: 19px;
+            margin-top: 30px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 35px;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            margin-top: 85px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--border);
+        }
+
+        .stat {
+            background: rgba(9,9,11,.75);
+            padding: 28px;
+        }
+
+        body.light .stat {
+            background: rgba(255,255,255,.75);
+        }
+
+        .stat-number {
+            font-size: 34px;
+            font-weight: 900;
+            letter-spacing: -.05em;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        /* =========================================================
+           SERVICES
+        ========================================================= */
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .service-card {
+            position: relative;
+            min-height: 330px;
+            padding: 30px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--card);
+            overflow: hidden;
+            transition: .35s ease;
+        }
+
+        .service-card::before {
+            content: "";
+            position: absolute;
+            width: 160px;
+            height: 160px;
+            right: -80px;
+            top: -80px;
+            border-radius: 50%;
+            background: var(--accent, var(--purple));
+            opacity: .12;
+            filter: blur(20px);
+            transition: .35s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-7px);
+            background: var(--card-hover);
+            border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+        }
+
+        .service-card:hover::before {
+            transform: scale(1.7);
+            opacity: .2;
+        }
+
+        .service-icon {
+            width: 52px;
+            height: 52px;
+            display: grid;
+            place-items: center;
+            border-radius: 15px;
+            background: color-mix(in srgb, var(--accent) 14%, transparent);
+            color: var(--accent);
+            font-size: 22px;
+            margin-bottom: 55px;
+        }
+
+        .service-card h3 {
+            font-size: 24px;
+            margin-bottom: 12px;
+            letter-spacing: -.035em;
+        }
+
+        .service-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* =========================================================
+           PROJECTS
+        ========================================================= */
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .project {
+            border: 1px solid var(--border);
+            border-radius: 26px;
+            overflow: hidden;
+            background: var(--card);
+            transition: .35s ease;
+        }
+
+        .project:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow);
+        }
+
+        .project-visual {
+            height: 360px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .project:nth-child(1) .project-visual {
+            background:
+                radial-gradient(circle at 30% 30%, #8b5cf6, transparent 35%),
+                linear-gradient(135deg, #111827, #312e81);
+        }
+
+        .project:nth-child(2) .project-visual {
+            background:
+                radial-gradient(circle at 70% 30%, #22d3ee, transparent 35%),
+                linear-gradient(135deg, #042f2e, #0f172a);
+        }
+
+        .project:nth-child(3) .project-visual {
+            background:
+                radial-gradient(circle at 50% 50%, #f472b6, transparent 35%),
+                linear-gradient(135deg, #4c0519, #1e1b4b);
+        }
+
+        .project:nth-child(4) .project-visual {
+            background:
+                radial-gradient(circle at 35% 65%, #34d399, transparent 35%),
+                linear-gradient(135deg, #052e16, #172554);
+        }
+
+        .project-window {
+            width: 75%;
+            height: 72%;
+            background: rgba(255,255,255,.08);
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 18px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 35px 80px rgba(0,0,0,.35);
+            padding: 15px;
+            transform: rotate(-4deg);
+            transition: .5s ease;
+        }
+
+        .project:hover .project-window {
+            transform: rotate(0) scale(1.03);
+        }
+
+        .window-bar {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+
+        .window-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.5);
+        }
+
+        .window-content {
+            display: grid;
+            gap: 10px;
+        }
+
+        .fake-line {
+            height: 10px;
+            border-radius: 99px;
+            background: rgba(255,255,255,.16);
+        }
+
+        .fake-line.large {
+            width: 75%;
+            height: 28px;
+        }
+
+        .fake-line.medium {
+            width: 50%;
+        }
+
+        .fake-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 7px;
+            margin-top: 15px;
+        }
+
+        .fake-card {
+            height: 80px;
+            border-radius: 8px;
+            background: rgba(255,255,255,.11);
+        }
+
+        .project-info {
+            padding: 25px;
+        }
+
+        .project-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .project h3 {
+            font-size: 23px;
+            letter-spacing: -.035em;
+        }
+
+        .project-arrow {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            transition: .25s;
+        }
+
+        .project:hover .project-arrow {
+            background: var(--text);
+            color: var(--bg);
+            transform: rotate(45deg);
+        }
+
+        .project-info p {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 9px 0 15px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .tag {
+            border: 1px solid var(--border);
+            color: var(--muted);
+            border-radius: 999px;
+            padding: 5px 10px;
+            font-size: 11px;
+        }
+
+        /* =========================================================
+           PROCESS
+        ========================================================= */
+
+        .process {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .process-step {
+            padding: 28px;
+            border-top: 1px solid var(--border);
+            position: relative;
+        }
+
+        .process-number {
+            font-size: 12px;
+            color: var(--purple-light);
+            font-weight: 900;
+            margin-bottom: 35px;
+        }
+
+        .process-step h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .process-step p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* =========================================================
+           PRICING
+        ========================================================= */
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .price-card {
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            background: var(--card);
+            position: relative;
+        }
+
+        .price-card.featured {
+            border-color: rgba(139,92,246,.6);
+            box-shadow: 0 20px 70px rgba(124,58,237,.12);
+        }
+
+        .popular {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: rgba(139,92,246,.15);
+            color: var(--purple-light);
+            font-size: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .price-card h3 {
+            font-size: 23px;
+        }
+
+        .price-description {
+            color: var(--muted);
+            font-size: 13px;
+            min-height: 48px;
+            margin-top: 8px;
+        }
+
+        .price {
+            font-size: 44px;
+            font-weight: 900;
+            letter-spacing: -.06em;
+            margin: 25px 0;
+        }
+
+        .price span {
+            font-size: 14px;
+            color: var(--muted);
+            font-weight: 500;
+            letter-spacing: 0;
+        }
+
+        .features {
+            list-style: none;
+            display: grid;
+            gap: 13px;
+            margin-bottom: 28px;
+        }
+
+        .features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .features li::before {
+            content: "✓";
+            color: var(--green);
+            font-weight: 900;
+        }
+
+        /* =========================================================
+           TESTIMONIALS
+        ========================================================= */
+
+        .testimonial-wrap {
+            position: relative;
+        }
+
+        .testimonial-card {
+            padding: 55px;
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            background: var(--card);
+            text-align: center;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .quote {
+            font-size: clamp(25px, 4vw, 42px);
+            line-height: 1.18;
+            letter-spacing: -.04em;
+            font-weight: 700;
+        }
+
+        .author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--purple), var(--pink));
+            font-weight: 900;
+        }
+
+        .author-info {
+            text-align: left;
+        }
+
+        .author-info strong {
+            display: block;
+            font-size: 13px;
+        }
+
+        .author-info span {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        /* =========================================================
+           FAQ
+        ========================================================= */
+
+        .faq {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .faq-question {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 25px 0;
+            border: 0;
+            background: none;
+            color: var(--text);
+            text-align: left;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .faq-plus {
+            font-size: 25px;
+            font-weight: 300;
+            transition: .25s;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            color: var(--muted);
+            transition: max-height .35s ease, padding .35s ease;
+            font-size: 14px;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding-bottom: 24px;
+        }
+
+        .faq-item.active .faq-plus {
+            transform: rotate(45deg);
+        }
+
+        /* =========================================================
+           CONTACT
+        ========================================================= */
+
+        .contact-box {
+            display: grid;
+            grid-template-columns: .8fr 1.2fr;
+            gap: 60px;
+            padding: 50px;
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            background: var(--card);
+        }
+
+        .contact-copy h2 {
+            font-size: clamp(38px, 5vw, 65px);
+            line-height: .95;
+            letter-spacing: -.06em;
+            margin-bottom: 20px;
+        }
+
+        .contact-copy p {
+            color: var(--muted);
+        }
+
+        .contact-details {
+            display: grid;
+            gap: 14px;
+            margin-top: 35px;
+        }
+
+        .contact-detail {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .contact-detail strong {
+            color: var(--text);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .form {
+            display: grid;
+            gap: 15px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .field {
+            display: grid;
+            gap: 7px;
+        }
+
+        .field label {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .field input,
+        .field textarea,
+        .field select {
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            background: rgba(255,255,255,.035);
+            color: var(--text);
+            outline: none;
+            padding: 13px 15px;
+            transition: .2s;
+        }
+
+        body.light .field input,
+        body.light .field textarea,
+        body.light .field select {
+            background: rgba(0,0,0,.025);
+        }
+
+        .field input:focus,
+        .field textarea:focus,
+        .field select:focus {
+            border-color: rgba(139,92,246,.65);
+            box-shadow: 0 0 0 4px rgba(139,92,246,.08);
+        }
+
+        .field textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .form-message {
+            display: none;
+            padding: 13px;
+            border-radius: 12px;
+            background: rgba(52,211,153,.1);
+            border: 1px solid rgba(52,211,153,.2);
+            color: #6ee7b7;
+            font-size: 13px;
+        }
+
+        .form-message.show {
+            display: block;
+        }
+
+        /* =========================================================
+           FOOTER
+        ========================================================= */
+
+        .footer {
+            padding: 50px 0 25px;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .footer-brand {
+            max-width: 350px;
+        }
+
+        .footer-brand p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 15px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 50px;
+        }
+
+        .footer-column h4 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            margin-bottom: 15px;
+        }
+
+        .footer-column a {
+            display: block;
+            color: var(--muted);
+            font-size: 13px;
+            margin: 8px 0;
+            transition: color .2s;
+        }
+
+        .footer-column a:hover {
+            color: var(--text);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            color: var(--muted);
+            font-size: 11px;
+            border-top: 1px solid var(--border);
+            margin-top: 50px;
+            padding-top: 20px;
+        }
+
+        /* =========================================================
+           REVEAL ANIMATION
+        ========================================================= */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition:
+                opacity .7s ease,
+                transform .7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================================
+           TOAST
+        ========================================================= */
+
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 25px;
+            transform: translate(-50%, 100px);
+            padding: 13px 18px;
+            background: #18181b;
+            color: white;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 13px;
+            box-shadow: 0 20px 60px rgba(0,0,0,.3);
+            font-size: 13px;
+            z-index: 999;
+            opacity: 0;
+            transition: .35s ease;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        /* =========================================================
+           RESPONSIVE
+        ========================================================= */
+
+        @media (max-width: 900px) {
+            .nav-links {
+                position: fixed;
+                top: 76px;
+                left: 20px;
+                right: 20px;
+                display: grid;
+                gap: 0;
+                padding: 10px;
+                background: rgba(17,17,19,.95);
+                backdrop-filter: blur(20px);
+                border: 1px solid var(--border);
+                border-radius: 18px;
+                opacity: 0;
+                pointer-events: none;
+                transform: translateY(-10px);
+                transition: .25s ease;
+            }
+
+            body.light .nav-links {
+                background: rgba(255,255,255,.95);
+            }
+
+            .nav-links.open {
+                opacity: 1;
+                pointer-events: auto;
+                transform: translateY(0);
+            }
+
+            .nav-links a {
+                padding: 14px;
+                border-radius: 10px;
+            }
+
+            .nav-links a:hover {
+                background: var(--card);
+            }
+
+            .menu-button {
+                display: grid;
+            }
+
+            .hero-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .services-grid,
+            .pricing-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .process {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .contact-box {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .container {
+                width: min(100% - 28px, var(--max));
+            }
+
+            .section {
+                padding: 80px 0;
+            }
+
+            .hero {
+                min-height: auto;
+                padding-top: 140px;
+                padding-bottom: 80px;
+            }
+
+            .hero h1 {
+                font-size: clamp(52px, 17vw, 90px);
+            }
+
+            .hero-description {
+                font-size: 16px;
+            }
+
+            .hero-actions {
+                display: grid;
+            }
+
+            .hero-actions .btn {
+                width: 100%;
+            }
+
+            .hero-stats {
+                grid-template-columns: 1fr 1fr;
+                margin-top: 55px;
+            }
+
+            .stat {
+                padding: 20px;
+            }
+
+            .stat-number {
+                font-size: 27px;
+            }
+
+            .services-grid,
+            .projects-grid,
+            .pricing-grid,
+            .process {
+                grid-template-columns: 1fr;
+            }
+
+            .project-visual {
+                height: 260px;
+            }
+
+            .contact-box {
+                padding: 25px;
+                gap: 40px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-top,
+            .footer-bottom {
+                flex-direction: column;
+            }
+
+            .footer-links {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 25px;
+            }
+
+            .testimonial-card {
+                padding: 35px 22px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="background">
+        <div class="grid"></div>
+    </div>
+
+    <!-- =========================================================
+         HEADER
+    ========================================================== -->
+
+    <header class="header" id="header">
+        <div class="container nav">
+
+            <a href="#home" class="logo">
+                <span class="logo-mark">
+                    <span></span>
+                </span>
+                NOVA
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#services">Услуги</a>
+                <a href="#projects">Проекты</a>
+                <a href="#process">Процесс</a>
+                <a href="#pricing">Цены</a>
+                <a href="#faq">FAQ</a>
+                <a href="#contact">Контакты</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button
+                    class="icon-button"
+                    id="themeButton"
+                    aria-label="Переключить тему"
+                >
+                    ☼
+                </button>
+
+                <button
+                    class="icon-button menu-button"
+                    id="menuButton"
+                    aria-label="Открыть меню"
+                >
+                    ☰
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- =====================================================
+             HERO
+        ====================================================== -->
+
+        <section class="hero" id="home">
+            <div class="container">
+
+                <div class="hero-content reveal">
+
+                    <div class="hero-badge">
+                        <span class="status-dot"></span>
+                        Digital studio · принимаем новые проекты
+                    </div>
+
+                    <h1>
+                        Создаём
+                        <span class="gradient-text">цифровые</span>
+                        продукты.
+                    </h1>
+
+                    <p class="hero-description">
+                        NOVA помогает компаниям превращать идеи в быстрые,
+                        красивые и удобные цифровые продукты — от первого
+                        прототипа до полноценного запуска.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#contact" class="btn btn-primary">
+                            Обсудить проект
+                            <span>↗</span>
+                        </a>
+
+                        <a href="#projects" class="btn btn-secondary">
+                            Смотреть проекты
+                        </a>
+                    </div>
+
+                </div>
+
+                <div class="hero-stats reveal">
+
+                    <div class="stat">
+                        <div class="stat-number" data-counter="48">0</div>
+                        <div class="stat-label">запущенных проектов</div>
+                    </div>
+
+                    <div class="stat">
+                        <div class="stat-number" data-counter="12">0</div>
+                        <div class="stat-label">человек в команде</div>
+                    </div>
+
+                    <div class="stat">
+                        <div class="stat-number" data-counter="7">0</div>
+                        <div class="stat-label">лет опыта</div>
+                    </div>
+
+                    <div class="stat">
+                        <div class="stat-number" data-counter="98">0</div>
+                        <div class="stat-label">% клиентов возвращаются</div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SERVICES
+        ====================================================== -->
+
+        <section class="section" id="services">
+            <div class="container">
+
+                <div class="section-header reveal">
+                    <div class="eyebrow">Что мы делаем</div>
+
+                    <h2 class="section-title">
+                        Всё необходимое
+                        <span class="gradient-text">в одном месте.</span>
+                    </h2>
+
+                    <p class="section-description">
+                        Мы объединяем дизайн, разработку и продуктовый подход,
+                        чтобы результат был не только красивым, но и полезным.
+                    </p>
+                </div>
+
+                <div class="services-grid">
+
+                    <article
+                        class="service-card reveal"
+                        style="--accent:#8b5cf6"
+                    >
+                        <div class="service-icon">✦</div>
+
+                        <h3>Web Design</h3>
+
+                        <p>
+                            Современные интерфейсы, дизайн-системы,
+                            прототипы и визуальные концепции,
+                            которые помогают продукту выделиться.
+                        </p>
+                    </article>
+
+                    <article
+                        class="service-card reveal"
+                        style="--accent:#22d3ee"
+                    >
+                        <div class="service-icon">⌘</div>
+
+                        <h3>Development</h3>
+
+                        <p>
+                            Быстрые адаптивные сайты и веб-приложения
+                            с чистой архитектурой и вниманием
+                            к производительности.
+                        </p>
+                    </article>
+
+                    <article
+                        class="service-card reveal"
+                        style="--accent:#ec4899"
+                    >
+                        <div class="service-icon">◎</div>
+
+                        <h3>Product</h3>
+
+                        <p>
+                            Помогаем проверить идею, определить
+                            приоритеты и превратить концепцию
+                            в понятный цифровой продукт.
+                        </p>
+                    </article>
+
+                    <article
+                        class="service-card reveal"
+                        style="--accent:#34d399"
+                    >
+                        <div class="service-icon">↗</div>
+
+                        <h3>Growth</h3>
+
+                        <p>
+                            Аналитика, оптимизация конверсии,
+                            A/B-тестирование и улучшение пользовательского
+                            пути после запуска.
+                        </p>
+                    </article>
+
+                    <article
+                        class="service-card reveal"
+                        style="--accent:#f59e0b"
+                    >
+                        <div class="service-icon">◈</div>
+
+                        <h3>Branding</h3>
+
+                        <p>
+                            Создаём визуальный язык бренда:
+                            логотип, цвета, типографику и правила
+                            использования фирменного стиля.
+                        </p>
+                    </article>
+
+                    <article
+                        class="service-card reveal"
+                        style="--accent:#60a5fa"
+                    >
+                        <div class="service-icon">⌁</div>
+
+                        <h3>Support</h3>
+
+                        <p>
+                            Не бросаем продукт после релиза:
+                            исправляем проблемы, добавляем функции
+                            и помогаем команде развивать проект.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             PROJECTS
+        ====================================================== -->
+
+        <section class="section" id="projects">
+            <div class="container">
+
+                <div class="section-header reveal">
+                    <div class="eyebrow">Избранные проекты</div>
+
+                    <h2 class="section-title">
+                        Работа говорит
+                        <span class="gradient-text">сама за себя.</span>
+                    </h2>
+
+                    <p class="section-description">
+                        Несколько проектов, в которых нам удалось
+                        соединить бизнес-задачи, дизайн и технологию.
+                    </p>
+                </div>
+
+                <div class="projects-grid">
+
+                    <article class="project reveal">
+                        <div class="project-visual">
+
+                            <div class="project-window">
+                                <div class="window-bar">
+                                    <span class="window-dot"></span>
+                                    <span class="window-dot"></span>
+                                    <span class="window-dot"></span>
+                                </div>
+
+                                <div class="window-content">
+                                    <div class="fake-line large"></div>
+                                    <div class="fake-line medium"></div>
+
+                                    <div class="fake-cards">
+                                        <div class="fake-card"></div>
+                                        <div class="fake-card"></div>
+                                        <div class="fake-card"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="project-info">
+                            <div class="project-top">
+                                <h3>Orbit Finance</h3>
+                                <div class="project-arrow">↗</div>
+                            </div>
+
+                            <p>
+                                Финансовая платформа нового поколения
+                                для управления личными финансами.
+                            </p>
+
+                            <div class="tags">
+                                <span class="tag">Product</span>
+                                <span class="tag">UX/UI</span>
+                                <span class="tag">Web App</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project reveal">
+                        <div class="project-visual">
+
+                            <div class="project-window">
+                                <div class="window-bar">
+                                    <span class="window-dot"></span>
+                                    <span class="window-dot"></span>
+                                    <span class="window-dot"></span>
+                                </div>
+
+                                <div class="window-content">
+                                    <div class="fake-line large"></div>
+                                    <div class="fake-line"></div>
+                                    <div class="fake-line medium"></div>
+
+                                    <div class="fake-cards">
+                                        <div class="fake-card"></div>
+                                        <div class="fake-card"></div>
+                                        <div class="fake-card"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="project-info">
+                            <div class="project-top">
+                                <h3>Flux Energy</h3>
+                                <div class="project-arrow">↗</div>
+                            </div>
+
+                            <p>
+                                Цифровая экосистема для управления
+                                современной энергетической инфраструктурой.
+                            </p>
+
+                            <div class="tags">
+                                <span class="tag">Branding</span>
+                                <span class="tag">Website</span>
+                                <span class="tag">Motion</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project reveal">
+                        <div class="project-visual">
+
+                            <div class="project-window">
+                                <div class="window-bar">
+                                    <span class="window-dot"></span>
+                                    <span class="window-dot"></span>
+                                    <span class="window-dot"></span>
+                                </div>
+
+                                <div class="window-content">
+                                    <div class="fake-line large"></div>
+                                    <div class="fake-line medium"></div>
+
+                                    <div class="fake-cards">
+                                        <div class="fake-card"></div>
+                                        <div class="fake-card"></div>
+                                        <div class="fake-card"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="project-info">
+                            <div class="project-top">
+                                <h3>Mono Culture</h3>
+                                <div class="project-arrow">↗</div>
+                            </div>
+
+                            <p>
+                                Медиа-платформа для независимых
+                                авторов и творческих команд.
+                            </p>
+
+                            <div class="tags">
+                                <span class="tag">Strategy</span>
+                                <span class="tag">Design</span>
+                                <span class="tag">Development</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project reveal">
+                        <div class="project-visual">
+
+                            <div class="project-window">
+                                <div class="window-bar">
+                                    <span class="window-dot"></span>
+                                    <span class="window-dot"></span>
+                                    <span class="window-dot"></span>
+                                </div>
+
+                                <div class="window-content">
+                                    <div class="fake-line large"></div>
+                                    <div class="fake-line"></div>
+                                    <div class="fake-line medium"></div>
+
+                                    <div class="fake-cards">
+                                        <div class="fake-card"></div>
+                                        <div class="fake-card"></div>
+                                        <div class="fake-card"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="project-info">
+                            <div class="project-top">
+                                <h3>Greenline</h3>
+                                <div class="project-arrow">↗</div>
+                            </div>
+
+                            <p>
+                                Платформа для экологических инициатив
+                                и городских сообществ.
+                            </p>
+
+                            <div class="tags">
+                                <span class="tag">UX/UI</span>
+                                <span class="tag">Frontend</span>
+                                <span class="tag">Community</span>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             PROCESS
+        ====================================================== -->
+
+        <section class="section" id="process">
+            <div class="container">
+
+                <div class="section-header reveal">
+                    <div class="eyebrow">Как мы работаем</div>
+
+                    <h2 class="section-title">
+                        От идеи
+                        <span class="gradient-text">до результата.</span>
+                    </h2>
+                </div>
+
+                <div class="process">
+
+                    <div class="process-step reveal">
+                        <div class="process-number">01 / DISCOVER</div>
+                        <h3>Погружаемся</h3>
+                        <p>
+                            Изучаем бизнес, аудиторию, конкурентов
+                            и определяем главную задачу проекта.
+                        </p>
+                    </div>
+
+                    <div class="process-step reveal">
+                        <div class="process-number">02 / DEFINE</div>
+                        <h3>Планируем</h3>
+                        <p>
+                            Формируем структуру продукта,
+                            приоритеты, сценарии пользователей
+                            и план разработки.
+                        </p>
+                    </div>
+
+                    <div class="process-step reveal">
+                        <div class="process-number">03 / BUILD</div>
+                        <h3>Создаём</h3>
+                        <p>
+                            Проектируем интерфейс и превращаем
+                            его в работающий цифровой продукт.
+                        </p>
+                    </div>
+
+                    <div class="process-step reveal">
+                        <div class="process-number">04 / LAUNCH</div>
+                        <h3>Запускаем</h3>
+                        <p>
+                            Тестируем, исправляем, публикуем
+                            и продолжаем улучшать продукт после релиза.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             PRICING
+        ====================================================== -->
+
+        <section class="section" id="pricing">
+            <div class="container">
+
+                <div class="section-header reveal">
+                    <div class="eyebrow">Стоимость</div>
+
+                    <h2 class="section-title">
+                        Прозрачные
+                        <span class="gradient-text">условия.</span>
+                    </h2>
+
+                    <p class="section-description">
+                        Финальная стоимость зависит от сложности проекта,
+                        поэтому после знакомства мы составляем точную смету.
+                    </p>
+                </div>
+
+                <div class="pricing-grid">
+
+                    <article class="price-card reveal">
+                        <h3>Start</h3>
+
+                        <p class="price-description">
+                            Для небольших проектов и быстрых запусков.
+                        </p>
+
+                        <div class="price">
+                            €1 500
+                            <span>от</span>
+                        </div>
+
+                        <ul class="features">
+                            <li>До 5 страниц</li>
+                            <li>Адаптивный дизайн</li>
+                            <li>Базовые анимации</li>
+                            <li>SEO-настройка</li>
+                            <li>Поддержка после запуска</li>
+                        </ul>
+
+                        <a href="#contact" class="btn btn-secondary">
+                            Выбрать Start
+                        </a>
+                    </article>
+
+                    <article class="price-card featured reveal">
+                        <div class="popular">Популярный</div>
+
+                        <h3>Pro</h3>
+
+                        <p class="price-description">
+                            Полноценный цифровой продукт для бизнеса.
+                        </p>
+
+                        <div class="price">
+                            €4 500
+                            <span>от</span>
+                        </div>
+
+                        <ul class="features">
+                            <li>UX/UI дизайн</li>
+                            <li>До 15 страниц</li>
+                            <li>Сложные интерактивы</li>
+                            <li>CMS или API</li>
+                            <li>Аналитика</li>
+                            <li>30 дней поддержки</li>
+                        </ul>
+
+                        <a href="#contact" class="btn btn-primary">
+                            Выбрать Pro
+                        </a>
+                    </article>
+
+                    <article class="price-card reveal">
+                        <h3>Custom</h3>
+
+                        <p class="price-description">
+                            Для сложных продуктов и больших команд.
+                        </p>
+
+                        <div class="price">
+                            €8 000+
+                        </div>
+
+                        <ul class="features">
+                            <li>Исследование продукта</li>
+                            <li>Дизайн-система</li>
+                            <li>Web application</li>
+                            <li>Backend integration</li>
+                            <li>Командная разработка</li>
+                            <li>Долгосрочная поддержка</li>
+                        </ul>
+
+                        <a href="#contact" class="btn btn-secondary">
+                            Обсудить проект
+                        </a>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             TESTIMONIAL
+        ====================================================== -->
+
+        <section class="section">
+            <div class="container">
+
+                <div class="testimonial-wrap reveal">
+
+                    <div class="testimonial-card">
+
+                        <div class="quote">
+                            “NOVA помогла нам превратить сложный продукт
+                            в интерфейс, который пользователи понимают
+                            буквально с первого экрана.”
+                        </div>
+
+                        <div class="author">
+
+                            <div class="avatar">AK</div>
+
+                            <div class="author-info">
+                                <strong>Алексей К.</strong>
+                                <span>CEO, Orbit Finance</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =====================================================
+             FAQ
+        ====================================================== -->
+
+        <section class="section" id="faq">
+            <div class="container">
+
+                <div class="section-header reveal">
+                    <div class="eyebrow">FAQ</div>
+
+                    <h2 class="section-title">
+                        Частые
+                        <span class="gradient-text">вопросы.</span>
+                    </h2>
+                </div>
+
+                <div class="faq">
+
+                    <div class="faq-item reveal">
+                        <button class="faq-question">
+                            Сколько длится разработка сайта?
+                            <span class="faq-plus">+</span>
+                        </button>
+
+                        <div class="faq-answer">
+                            В среднем небольшой сайт занимает 2–4 недели,
+                            а сложные цифровые продукты могут разрабатываться
+                            несколько месяцев.
+                        </div>
+                    </div>
+
+                    <div class="faq-item reveal">
+                        <button class="faq-question">
+                            Можно ли заказать только дизайн?
+                            <span class="faq-plus">+</span>
+                        </button>
+
+                        <div class="faq-answer">
+                            Да. Мы можем подготовить UX/UI-дизайн,
+                            прототипы и полноценную дизайн-систему,
+                            которую затем сможет использовать ваша команда.
+                        </div>
+                    </div>
+
+                    <div class="faq-item reveal">
+                        <button class="faq-question">
+                            Работаете ли вы с готовым дизайном?
+                            <span class="faq-plus">+</span>
+                        </button>
+
+                        <div class="faq-answer">
+                            Да. Если у вас уже есть дизайн или брендбук,
+                            мы можем взять на себя frontend-разработку
+                            и интеграцию с существующей системой.
+                        </div>
+                    </div>
+
+                    <div class="faq-item reveal">
+                        <button class="faq-question">
+                            Можно ли потом самостоятельно редактировать сайт?
+                            <span class="faq-plus">+</span>
+                        </button>
+
+                        <div class="faq-answer">
+                            Да. При необходимости мы подключаем CMS,
+                            чтобы контент можно было менять без участия
+                            разработчика.
+                        </div>
+                    </div>
+
+                    <div class="faq-item reveal">
+                        <button class="faq-question">
+                            Что нужно для начала работы?
+                            <span class="faq-plus">+</span>
+                        </button>
+
+                        <div class="faq-answer">
+                            Достаточно описать вашу идею, задачу или проблему.
+                            На первой встрече мы зададим необходимые вопросы
+                            и предложим подходящий формат работы.
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =====================================================
+             CONTACT
+        ====================================================== -->
+
+        <section class="section" id="contact">
+            <div class="container">
+
+                <div class="contact-box reveal">
+
+                    <div class="contact-copy">
+
+                        <div class="eyebrow">Начнём?</div>
+
+                        <h2>
+                            Расскажите
+                            о своей
+                            <span class="gradient-text">идее.</span>
+                        </h2>
+
+                        <p>
+                            Заполните форму — мы свяжемся с вами
+                            и обсудим задачу без обязательств.
+                        </p>
+
+                        <div class="contact-details">
+
+                            <div class="contact-detail">
+                                <strong>Email</strong>
+                                hello@nova.example
+                            </div>
+
+                            <div class="contact-detail">
+                                <strong>Рабочие часы</strong>
+                                Пн–Пт · 09:00–18:00
+                            </div>
+
+                            <div class="contact-detail">
+                                <strong>Формат</strong>
+                                Worldwide · Remote
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <form class="form" id="contactForm">
+
+                        <div class="form-row">
+
+                            <div class="field">
+                                <label for="name">Ваше имя</label>
+                                <input
+                                    id="name"
+                                    name="name"
+                                    type="text"
+                                    placeholder="Алексей"
+                                    required
+                                >
+                            </div>
+
+                            <div class="field">
+                                <label for="email">Email</label>
+                                <input
+                                    id="email"
+                                    name="email"
+                                    type="email"
+                                    placeholder="alex@example.com"
+                                    required
+                                >
+                            </div>
+
+                        </div>
+
+                        <div class="field">
+                            <label for="projectType">Тип проекта</label>
+
+                            <select id="projectType" name="projectType">
+                                <option value="website">
+                                    Сайт
+                                </option>
+
+                                <option value="webapp">
+                                    Web-приложение
+                                </option>
+
+                                <option value="design">
+                                    Дизайн
+                                </option>
+
+                                <option value="branding">
+                                    Брендинг
+                                </option>
+
+                                <option value="other">
+                                    Другое
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="message">Расскажите о проекте</label>
+
+                            <textarea
+                                id="message"
+                                name="message"
+                                placeholder="Что вы хотите создать?"
+                                required
+                            ></textarea>
+                        </div>
+
+                        <div class="form-message" id="formMessage">
+                            Спасибо! Заявка успешно отправлена.
+                        </div>
+
+                        <button class="btn btn-primary" type="submit">
+                            Отправить заявку
+                            <span>↗</span>
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         FOOTER
+    ========================================================== -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="footer-top">
+
+                <div class="footer-brand">
+
+                    <a href="#home" class="logo">
+                        <span class="logo-mark">
+                            <span></span>
+                        </span>
+                        NOVA
+                    </a>
+
+                    <p>
+                        Digital studio для тех, кто хочет создавать
+                        продукты, которыми действительно хочется пользоваться.
+                    </p>
+
+                </div>
+
+                <div class="footer-links">
+
+                    <div class="footer-column">
+                        <h4>Навигация</h4>
+
+                        <a href="#services">Услуги</a>
+                        <a href="#projects">Проекты</a>
+                        <a href="#process">Процесс</a>
+                        <a href="#pricing">Цены</a>
+                    </div>
+
+                    <div class="footer-column">
+                        <h4>Связь</h4>
+
+                        <a href="#contact">Контакты</a>
+                        <a href="mailto:hello@nova.example">
+                            Email
+                        </a>
+                        <a href="#contact">
+                            Оставить заявку
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <span>
+                    © <span id="year"></span> NOVA Studio
+                </span>
+
+                <span>
+                    Designed & built with care.
+                </span>
+            </div>
+
+        </div>
+
+    </footer>
+
+    <div class="toast" id="toast">
+        Готово!
+    </div>
+
+    <script>
+        /* =========================================================
+           DOM
+        ========================================================== */
+
+        const body = document.body;
+        const header = document.getElementById("header");
+        const themeButton = document.getElementById("themeButton");
+        const menuButton = document.getElementById("menuButton");
+        const navLinks = document.getElementById("navLinks");
+        const contactForm = document.getElementById("contactForm");
+        const formMessage = document.getElementById("formMessage");
+        const toast = document.getElementById("toast");
+
+        /* =========================================================
+           THEME
+        ========================================================== */
+
+        const savedTheme = localStorage.getItem("nova-theme");
+
+        if (savedTheme === "light") {
+            body.classList.add("light");
+            themeButton.textContent = "☾";
+        }
+
+        themeButton.addEventListener("click", () => {
+            body.classList.toggle("light");
+
+            const isLight = body.classList.contains("light");
+
+            localStorage.setItem(
+                "nova-theme",
+                isLight ? "light" : "dark"
+            );
+
+            themeButton.textContent = isLight ? "☾" : "☼";
+        });
+
+        /* =========================================================
+           HEADER SCROLL
+        ========================================================== */
+
+        function updateHeader() {
+            if (window.scrollY > 30) {
+                header.classList.add("scrolled");
+            } else {
+                header.classList.remove("scrolled");
+            }
+        }
+
+        window.addEventListener("scroll", updateHeader);
+
+        updateHeader();
+
+        /* =========================================================
+           MOBILE MENU
+        ========================================================== */
+
+        menuButton.addEventListener("click", () => {
+            navLinks.classList.toggle("open");
+
+            const isOpen = navLinks.classList.contains("open");
+
+            menuButton.textContent = isOpen ? "×" : "☰";
+        });
+
+        navLinks.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => {
+                navLinks.classList.remove("open");
+                menuButton.textContent = "☰";
+            });
+        });
+
+        /* =========================================================
+           REVEAL ON SCROLL
+        ========================================================== */
+
+        const revealElements =
+            document.querySelectorAll(".reveal");
+
+        const revealObserver = new IntersectionObserver(
+            entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            },
+            {
+                threshold: 0.12
+            }
+        );
+
+        revealElements.forEach(element => {
+            revealObserver.observe(element);
+        });
+
+        /* =========================================================
+           COUNTERS
+        ========================================================== */
+
+        const counters =
+            document.querySelectorAll("[data-counter]");
+
+        const counterObserver = new IntersectionObserver(
+            entries => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) {
+                        return;
+                    }
+
+                    const element = entry.target;
+                    const target =
+                        Number(element.dataset.counter);
+
+                    let current = 0;
+                    const duration = 1300;
+                    const start = performance.now();
+
+                    function animateCounter(timestamp) {
+                        const progress = Math.min(
+                            (timestamp - start) / duration,
+                            1
+                        );
+
+                        const eased =
+                            1 - Math.pow(1 - progress, 3);
+
+                        current = Math.floor(
+                            target * eased
+                        );
+
+                        element.textContent = current;
+
+                        if (progress < 1) {
+                            requestAnimationFrame(
+                                animateCounter
+                            );
+                        } else {
+                            element.textContent = target;
+                        }
+                    }
+
+                    requestAnimationFrame(
+                        animateCounter
+                    );
+
+                    counterObserver.unobserve(element);
+                });
+            },
+            {
+                threshold: 0.7
+            }
+        );
+
+        counters.forEach(counter => {
+            counterObserver.observe(counter);
+        });
+
+        /* =========================================================
+           FAQ
+        ========================================================== */
+
+        const faqItems =
+            document.querySelectorAll(".faq-item");
+
+        faqItems.forEach(item => {
+
+            const button =
+                item.querySelector(".faq-question");
+
+            button.addEventListener("click", () => {
+
+                const wasActive =
+                    item.classList.contains("active");
+
+                faqItems.forEach(otherItem => {
+                    otherItem.classList.remove("active");
+                });
+
+                if (!wasActive) {
+                    item.classList.add("active");
+                }
+            });
+        });
+
+        /* =========================================================
+           CONTACT FORM
+        ========================================================== */
+
+        contactForm.addEventListener("submit", event => {
+            event.preventDefault();
+
+            const formData =
+                new FormData(contactForm);
+
+            const name =
+                String(formData.get("name") || "").trim();
+
+            const email =
+                String(formData.get("email") || "").trim();
+
+            const message =
+                String(formData.get("message") || "").trim();
+
+            if (!name || !email || !message) {
+                showToast("Заполните обязательные поля.");
+                return;
+            }
+
+            const emailPattern =
+                /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!emailPattern.test(email)) {
+                showToast("Введите корректный email.");
+                return;
+            }
+
+            formMessage.classList.add("show");
+
+            contactForm.reset();
+
+            showToast(
+                `Спасибо, ${name}! Заявка принята.`
+            );
+
+            setTimeout(() => {
+                formMessage.classList.remove("show");
+            }, 5000);
+        });
+
+        /* =========================================================
+           TOAST
+        ========================================================== */
+
+        let toastTimer = null;
+
+        function showToast(message) {
+
+            toast.textContent = message;
+            toast.classList.add("show");
+
+            clearTimeout(toastTimer);
+
+            toastTimer = setTimeout(() => {
+                toast.classList.remove("show");
+            }, 3200);
+        }
+
+        /* =========================================================
+           CURRENT YEAR
+        ========================================================== */
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+        /* =========================================================
+           SMOOTH ANCHOR FALLBACK
+        ========================================================== */
+
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+
+            link.addEventListener("click", event => {
+
+                const targetId =
+                    link.getAttribute("href");
+
+                if (!targetId || targetId === "#") {
+                    return;
+                }
+
+                const target =
+                    document.querySelector(targetId);
+
+                if (!target) {
+                    return;
+                }
+
+                event.preventDefault();
+
+                target.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            });
+        });
+
+        /* =========================================================
+           KEYBOARD ACCESSIBILITY
+        ========================================================== */
+
+        document.addEventListener("keydown", event => {
+
+            if (event.key === "Escape") {
+
+                navLinks.classList.remove("open");
+
+                menuButton.textContent = "☰";
+
+                faqItems.forEach(item => {
+                    item.classList.remove("active");
+                });
+            }
+        });
+
+        /* =========================================================
+           PREVENT EMPTY HASH JUMP
+        ========================================================== */
+
+        document.querySelectorAll('a[href="#"]').forEach(link => {
+
+            link.addEventListener("click", event => {
+                event.preventDefault();
+            });
+        });
+
+        /* =========================================================
+           PAGE READY
+        ========================================================== */
+
+        window.addEventListener("load", () => {
+            document.documentElement.classList.add("ready");
+        });
+    </script>
+
+</body>
+</html>
